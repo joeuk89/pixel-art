@@ -36,6 +36,10 @@ Read `docs/adr/` before changing Palettes, Share links, Element sizing or lighti
 
 Run `npm test` and `node pipeline/validate.ts`; CI runs both on every push to `main` and fails the deploy if either fails.
 
+## Commit exception
+
+The `build-pixel-art-v2` workflow (`.agent/workflows/build-v2.js`) commits and pushes to `ticket/*` and `fix/*` branches, opens PRs into `build/v2` and squash-merges them, unattended, and its agents may make any live API calls a ticket needs; it never touches `main`. Its review and fix stages are the review (approved 2026-10-24).
+
 ## Agent skills
 
 ### Issue tracker
