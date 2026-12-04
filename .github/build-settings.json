@@ -1,0 +1,23 @@
+{
+  "project": "Pixel Art Scenes is a static site of animated pixel-art Scenes with Soundtracks, published to GitHub Pages from main. Vocabulary: GLOSSARY.md, whose terms you use exactly. Decisions: docs/adr/. Tracker conventions: docs/agents/issue-tracker.md.",
+  "checks": "`npm test` (the Playwright smoke run included) and `node --env-file=.env pipeline/validate.ts`, both green.",
+  "worktreeSetup": "`ln -sf {REPO}/.env .env` and `npm ci`",
+  "rules": [
+    "Secrets: `.env` holds live service keys. Never print, log, copy or commit its values. Worktrees get it as a symlink only.",
+    "Spend: the owner approved, in the repo CLAUDE.md, any live API calls an item needs. Tests still run against the local fixture HTTP server, selected by the base-URL environment variables; never point `npm test` at a live service. Make a live call only when a criterion can only be met or verified that way, and list every live call (service, purpose, estimated cost) in your summary.",
+    "Toolchain is fixed: Node 22 with type stripping only (no enums, no parameter properties, no tsconfig paths), `node --test`, esbuild with no config file, zod, sharp, ffmpeg-static, Playwright as a dev dependency, plain `fetch` for services. Add no other test runner, bundler, framework or vendor SDK.",
+    "The folder prototypes/ and the `prototype/*` and `research/*` branches are frozen prior art: port from them, never merge or import them.",
+    "Palettes in library/palettes/ are immutable once an Element is locked to one. Delete library files only when the contract says to.",
+    "Never change the repo's GitHub Pages settings. A push to main publishes the site, and only the owner does that."
+  ],
+  "reading": "Read GLOSSARY.md, the ADRs, and any spec issue the contract is part of.",
+  "standardsReview": "Check GLOSSARY.md terms and the ADRs.",
+  "specReview": "Run whatever proves a criterion: tests, scripts against fixtures, the dev server.",
+  "rebaseRule": "For package-lock.json, take {BASE}'s copy and rerun `npm install`.",
+  "integrateChecks": [
+    "- `npm run dev` in the background, then fetch the Gallery at the root and one Scene's stub path over HTTP, then stop the server",
+    "- every pipeline script, once with `--help` or against fixtures with every service base URL pointed at a dead port, to prove it starts"
+  ],
+  "tracker": "close",
+  "reportExtra": "Report every live API call agents made and the total estimated spend, in the draft PR and the handoff."
+}

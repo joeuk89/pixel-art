@@ -34,7 +34,11 @@ Read `docs/adr/` before changing Palettes, Share links, Element sizing or lighti
 
 ## Before you finish
 
-Run `npm test` and `node pipeline/validate.ts`; CI runs both on every push to `main` and fails the deploy if either fails.
+Run `npm test` and `node pipeline/validate.ts`. CI runs both on every pull request, and again on every push to `main`, where a failure stops the deploy.
+
+## Commit exception
+
+The shared `build` workflow (`~/.claude-shared/workflows/build.js`) commits and pushes to `ticket/*` and `fix/*` branches, opens PRs into `build/*` branches and squash-merges them once CI is green, unattended, and its agents may make any live API calls a ticket needs; it never touches `main`. Its review and fix stages are the review (approved 2026-12-04).
 
 ## Agent skills
 
