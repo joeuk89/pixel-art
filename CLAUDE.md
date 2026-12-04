@@ -34,7 +34,7 @@ Read `docs/adr/` before changing Palettes, Share links, Element sizing or lighti
 
 ## Before you finish
 
-Run `npm test` and `node pipeline/validate.ts`; CI runs both on every push to `main` and fails the deploy if either fails.
+Run `npm test` and `node pipeline/validate.ts`. CI runs both on every pull request, and again on every push to `main`, where a failure stops the deploy.
 
 ## Commit exception
 
