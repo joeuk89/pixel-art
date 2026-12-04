@@ -38,7 +38,7 @@ Run `npm test` and `node pipeline/validate.ts`. CI runs both on every pull reque
 
 ## Commit exception
 
-The `build-pixel-art-v2` workflow (`.agent/workflows/build-v2.js`) commits and pushes to `ticket/*` and `fix/*` branches, opens PRs into `build/v2` and squash-merges them, unattended, and its agents may make any live API calls a ticket needs; it never touches `main`. Its review and fix stages are the review (approved 2026-10-24).
+The shared `build` workflow (`~/.claude-shared/workflows/build.js`) commits and pushes to `ticket/*` and `fix/*` branches, opens PRs into `build/*` branches and squash-merges them once CI is green, unattended, and its agents may make any live API calls a ticket needs; it never touches `main`. Its review and fix stages are the review (approved 2026-12-04).
 
 ## Agent skills
 
